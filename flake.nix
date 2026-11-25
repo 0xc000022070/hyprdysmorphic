@@ -99,7 +99,7 @@
     };
   };
 
-  outputs = _inputs @ {
+  outputs = {
     self,
     nixpkgs,
     systems,
@@ -110,7 +110,7 @@
   }: let
     eachSystem = nixpkgs.lib.genAttrs (import systems);
   in {
-    overlays.default = final: prev: {
+    overlays.default = _final: prev: {
       inherit (self.packages.${prev.stdenv.hostPlatform.system}) xdg-desktop-portal-hyprland hyprlauncher hyprland;
     };
 
