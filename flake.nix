@@ -79,6 +79,7 @@
         hyprlang.follows = "hyprlang";
         hyprland-guiutils.follows = "hyprland-guiutils";
         hyprwire.follows = "hyprwire";
+        hyprtoolkit.follows = "hyprtoolkit";
       };
       type = "git";
       submodules = true;
