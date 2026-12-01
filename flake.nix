@@ -98,6 +98,17 @@
         hyprtoolkit.follows = "hyprtoolkit";
       };
     };
+    hyprscreenshot = {
+      url = "github:hyprwm/hyprscreenshot";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        aquamarine.follows = "aquamarine";
+        hyprgraphics.follows = "hyprgraphics";
+        hyprtoolkit.follows = "hyprtoolkit";
+        hyprutils.follows = "hyprutils";
+      };
+    };
   };
 
   outputs = {
@@ -107,12 +118,13 @@
     hyprland,
     hyprland-guiutils,
     hyprlauncher,
+    hyprscreenshot,
     ...
   }: let
     eachSystem = nixpkgs.lib.genAttrs (import systems);
   in {
     overlays.default = _final: prev: {
-      inherit (self.packages.${prev.stdenv.hostPlatform.system}) xdg-desktop-portal-hyprland hyprlauncher hyprland;
+      inherit (self.packages.${prev.stdenv.hostPlatform.system}) xdg-desktop-portal-hyprland hyprlauncher hyprscreenshot hyprland;
     };
 
     packages = eachSystem (system: let
@@ -124,6 +136,8 @@
       hyprland.packages.${system}
       // hyprlauncher.packages.${system}
       // {
+        inherit (hyprscreenshot.packages.${system}) hyprscreenshot;
+
         # Drop when upstream propagates pangocairo for hyprtoolkit consumers.
         hyprlauncher = hyprlauncher.packages.${system}.hyprlauncher.overrideAttrs (oldAttrs: {
           buildInputs = (oldAttrs.buildInputs or []) ++ [pkgs.pango];

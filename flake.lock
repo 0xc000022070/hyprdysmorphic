@@ -273,6 +273,41 @@
         "type": "github"
       }
     },
+    "hyprscreenshot": {
+      "inputs": {
+        "aquamarine": [
+          "aquamarine"
+        ],
+        "hyprgraphics": [
+          "hyprgraphics"
+        ],
+        "hyprtoolkit": [
+          "hyprtoolkit"
+        ],
+        "hyprutils": [
+          "hyprutils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796144406,
+        "narHash": "sha256-Bx9t2ObxWDCs79HPeUvQVIq7jT+U72bcv/90C9Hwvbs=",
+        "owner": "hyprwm",
+        "repo": "hyprscreenshot",
+        "rev": "d02663528850cd4f0e7956e6e71d1d782c18688a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hyprwm",
+        "repo": "hyprscreenshot",
+        "type": "github"
+      }
+    },
     "hyprtoolkit": {
       "inputs": {
         "aquamarine": [
@@ -298,11 +333,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795907110,
-        "narHash": "sha256-VHccrkFqJF+ZFLnTRdReMG9abstH+F1kN/BdjoDW5dQ=",
+        "lastModified": 1796135811,
+        "narHash": "sha256-y52k0xMj0SRvOG2dWI27Tvucuoj6HI5r7kWU4Too5hc=",
         "owner": "hyprwm",
         "repo": "hyprtoolkit",
-        "rev": "248d76fc0f52d0675385e0785e189e22ccdb649e",
+        "rev": "a543b335fa6fdaf660088af08848ab7bcca3382e",
         "type": "github"
       },
       "original": {
@@ -406,6 +441,7 @@
         "hyprland-guiutils": "hyprland-guiutils",
         "hyprlang": "hyprlang",
         "hyprlauncher": "hyprlauncher",
+        "hyprscreenshot": "hyprscreenshot",
         "hyprtoolkit": "hyprtoolkit",
         "hyprutils": "hyprutils",
         "hyprwayland-scanner": "hyprwayland-scanner",
